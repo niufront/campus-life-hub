@@ -1,0 +1,199 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html, body, #app {
+  height: 100%;
+  font-family: 'PingFang SC', 'Microsoft YaHei', sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+// 通用卡片样式
+.card {
+  background: #fff;
+  border-radius: 8px;
+  padding: 20px;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
+}
+
+// 页面标题
+.page-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 20px;
+
+  h2 {
+    font-size: 20px;
+    font-weight: 600;
+    color: #303133;
+  }
+}
+
+// 统计卡片
+.stat-card {
+  background: #fff;
+  border-radius: 8px;
+  padding: 20px;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
+  text-align: center;
+
+  .stat-value {
+    font-size: 28px;
+    font-weight: 700;
+    color: #303133;
+    margin: 8px 0;
+  }
+
+  .stat-label {
+    font-size: 14px;
+    color: #909399;
+  }
+}
+
+// Grid 布局工具
+.grid-2 {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px;
+}
+
+.grid-3 {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}
+
+.grid-4 {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+}
+
+// ========== 暗色模式 ==========
+html.dark {
+  body { background: #141414; color: #e0e0e0; }
+
+  // 侧边栏
+  .sidebar { background: #000d1a !important; }
+  .el-aside { background: #000d1a; }
+
+  // 顶栏
+  .header { background: #1d1d1d !important; border-color: #333 !important; }
+  .el-header { background: #1d1d1d; border-color: #333; }
+  .page-title { color: #e0e0e0 !important; }
+  .username { color: #e0e0e0; }
+
+  // 内容区
+  .content { background: #141414 !important; }
+  .el-main { background: #141414; }
+
+  // 卡片
+  .card, .stat-card, .el-card { background: #1d1d1d !important; color: #e0e0e0; box-shadow: 0 2px 12px rgba(0,0,0,0.3); }
+
+  // 标题文字
+  .page-header h2, h2, h3, .card h3 { color: #e0e0e0 !important; }
+  .stat-value { color: #e0e0e0 !important; }
+  .stat-label, .sub-text { color: #a0a0a0 !important; }
+
+  // 表格
+  .el-table { background: #1d1d1d; color: #e0e0e0; --el-table-bg-color: #1d1d1d; --el-table-tr-bg-color: #1d1d1d; --el-table-header-bg-color: #252525; --el-table-row-hover-bg-color: #2a2a2a; --el-table-border-color: #333; --el-table-text-color: #e0e0e0; --el-table-header-text-color: #e0e0e0; }
+  .el-table__row { background: #1d1d1d; }
+  .el-table th, .el-table td { background: #1d1d1d !important; color: #e0e0e0 !important; border-color: #333 !important; }
+  .el-table--striped .el-table__body tr.el-table__row--striped td { background: #252525 !important; }
+  .el-table__body tr:hover > td { background: #2a2a2a !important; }
+
+  // 表单输入框
+  .el-input__wrapper, .el-textarea__inner { background: #252525 !important; box-shadow: 0 0 0 1px #444 inset !important; }
+  .el-input__inner, .el-textarea__inner { color: #e0e0e0 !important; }
+  .el-form-item__label { color: #ccc !important; }
+
+  // 选择框 / 下拉框
+  .el-select__wrapper { background: #252525 !important; box-shadow: 0 0 0 1px #444 inset !important; }
+  .el-select__placeholder, .el-select__selected-item span { color: #d0d0d0 !important; }
+  .el-select__caret { color: #999 !important; }
+  .el-select-dropdown, .el-popper.is-light, .el-select__popper { background: #252525 !important; border-color: #444 !important; }
+  .el-select-dropdown__item { color: #d0d0d0 !important; }
+  .el-select-dropdown__item:hover, .el-select-dropdown__item.hover { background: #333 !important; }
+  .el-select-dropdown__item.is-selected { color: #409EFF !important; font-weight: 600; }
+
+  // 日期选择器弹出面板
+  .el-picker-panel, .el-date-picker, .el-date-editor { background: #252525 !important; border-color: #444 !important; color: #e0e0e0; }
+  .el-picker-panel__body { color: #e0e0e0; }
+  .el-date-table td.current:not(.disabled) span { background: #409EFF; }
+  .el-date-table td div span { color: #d0d0d0; }
+  .el-month-table td .cell, .el-year-table td .cell { color: #d0d0d0; }
+  .el-picker-panel__icon-btn { color: #aaa !important; }
+
+  // 单选/复选按钮组
+  .el-radio-button__inner { background: #252525 !important; color: #d0d0d0 !important; border-color: #444 !important; }
+  .el-radio-button__original-radio:checked + .el-radio-button__inner { background: #409EFF !important; color: #fff !important; border-color: #409EFF !important; }
+
+  // 数字输入框
+  .el-input-number { --el-input-number-bg-color: #252525; }
+  .el-input-number .el-input__wrapper { background: #252525 !important; }
+  .el-input-number__decrease, .el-input-number__increase { background: #1d1d1d !important; color: #aaa !important; border-color: #444 !important; }
+
+  // 对话框
+  .el-dialog { background: #1d1d1d !important; }
+  .el-dialog__title { color: #e0e0e0 !important; }
+  .el-dialog__body { color: #e0e0e0; }
+
+  // 菜单
+  .el-menu { background: transparent; }
+  .el-menu-item { color: rgba(255,255,255,0.65) !important; }
+  .el-menu-item:hover, .el-menu-item.is-active { background: #1890ff !important; color: #fff !important; }
+
+  // 欢迎卡片
+  .welcome-card { color: #fff !important; }
+
+  // 空状态
+  .empty { color: #666 !important; }
+
+  // 待办项
+  .todo-item { color: #e0e0e0; }
+  .ddl-item { color: #e0e0e0; }
+
+  // 看板
+  .board-col { background: #1a1a2e !important; }
+  .board-card { background: #252525 !important; color: #e0e0e0; }
+  .board-card-title { color: #e0e0e0; }
+
+  // 课程表
+  .timetable th { background: #252525 !important; color: #e0e0e0 !important; }
+  .timetable td { border-color: #333 !important; }
+  .time-col { color: #999 !important; }
+
+  // 笔记
+  .folder-panel, .note-list, .editor-panel { background: #1d1d1d !important; }
+  .folder-item { color: #ccc; &:hover { background: #2a2a2a !important; } &.active { background: #1890ff !important; color: #fff; } }
+  .note-item { color: #e0e0e0; border-color: #333 !important; &:hover { background: #2a2a2a !important; } &.active { background: #1a3a5c !important; } }
+  .note-title { color: #e0e0e0; }
+  .note-meta { color: #888 !important; }
+
+  // 分割线
+  .el-divider { border-color: #333; }
+
+  // 进度条
+  .el-progress__text { color: #e0e0e0; }
+
+  // 筛选栏
+  .filter-bar { color: #e0e0e0; }
+
+  // 标签
+  .el-tag { --el-tag-bg-color: #252525; --el-tag-border-color: #444; --el-tag-text-color: #e0e0e0; }
+
+  // 下拉菜单
+  .el-dropdown-menu { background: #1d1d1d; border-color: #333; }
+  .el-dropdown-menu__item { color: #e0e0e0; &:hover { background: #2a2a2a; } }
+
+  // 默认/plain 按钮（无 type 属性的普通按钮）
+  .el-button--default { --el-button-bg-color: #2a2a2a; --el-button-border-color: #555; --el-button-text-color: #d0d0d0; --el-button-hover-bg-color: #363636; --el-button-hover-border-color: #666; --el-button-hover-text-color: #e0e0e0; }
+}
